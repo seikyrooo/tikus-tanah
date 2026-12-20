@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240">
+    <defs>
+        <path id="retakan" d="M-48 52L0 70l48 14 36-38 62 28 46-22 48 18 48 14M84 46L74 0 50-58M108 286L74 240l24-58-50-38V84M98 182l58-12-10-96M156 170l46 34 38-12 48-48M-38 204L0 192l48-48"/>
+    </defs>
+    <g fill="none" stroke-linejoin="round">
+        <use href="#retakan" stroke="#8f2a17" stroke-width="9"/>
+        <use href="#retakan" stroke="#f0782a" stroke-width="3"/>
+    </g>
+</svg>
