@@ -1,0 +1,326 @@
+:root {
+    --garis: #3b2a20;
+    --tanah: #a8642f;
+    --tanah-gelap: #87491c;
+}
+
+[data-level="mudah"] {
+    --lapangan: #8cbf4d;
+    --pola: url(img/rumput.svg);
+    --tanah: #8a5a3a;
+    --tanah-gelap: #6b432a;
+}
+
+[data-level="sedang"] {
+    --lapangan: #e6bd80;
+    --pola: url(img/pasir.svg);
+    --tanah: #b37b45;
+    --tanah-gelap: #8f5e32;
+}
+
+[data-level="sulit"] {
+    --lapangan: #37231f;
+    --pola: url(img/lahar.svg);
+    --tanah: #77554c;
+    --tanah-gelap: #573b34;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: khaki;
+    color: var(--garis);
+    font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+h1,
+h2,
+button {
+    font-family: "Luckiest Guy", Impact, sans-serif;
+    font-weight: normal;
+}
+
+button {
+    padding: 0.7rem 1.5rem 0.5rem;
+    border: 3px solid var(--garis);
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 4px 0 var(--garis);
+    color: inherit;
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+
+button:active {
+    box-shadow: none;
+    transform: translateY(4px);
+}
+
+button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 2px;
+}
+
+/* Menu */
+
+#menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-top: clamp(1.5rem, 7vh, 4rem);
+    text-align: center;
+}
+
+h1 {
+    margin: 0 1rem;
+    color: #ff8c00;
+    font-size: clamp(2.5rem, 9vw, 5rem);
+    line-height: 1;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 0.14em var(--garis);
+}
+
+#menu p {
+    margin: 1rem 1rem 1.5rem;
+    font-size: 1.1rem;
+    text-wrap: balance;
+}
+
+#menu h2 {
+    margin: 0 0 1rem;
+    font-size: 1.5rem;
+}
+
+.tingkat {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin: 0 1rem 1.5rem;
+}
+
+.tingkat button {
+    min-width: 9rem;
+}
+
+.tingkat small {
+    display: block;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 0.8rem;
+}
+
+.tingkat [data-level="mudah"] {
+    background: #9ccc65;
+}
+
+.tingkat [data-level="sedang"] {
+    background: #ffa62b;
+}
+
+.tingkat [data-level="sulit"] {
+    background: #ff7561;
+}
+
+#menu .lubang {
+    flex: 1;
+    width: 15rem;
+    min-height: 11rem;
+    max-height: 15rem;
+    margin-top: auto;
+}
+
+footer {
+    align-self: stretch;
+    padding: 1rem;
+    border-top: 4px solid var(--garis);
+    background: #ff8c00;
+    line-height: 1.6;
+}
+
+footer a {
+    color: inherit;
+    font-weight: bold;
+}
+
+/* Permainan */
+
+#permainan {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    background: var(--pola) var(--lapangan);
+}
+
+.papan {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem clamp(0.5rem, 3vw, 1.25rem);
+    padding: 0.6rem 0.5rem 0.8rem;
+    background: var(--garis);
+    color: khaki;
+}
+
+.papan span {
+    font-size: 0.8rem;
+    line-height: 1.1;
+}
+
+.papan b {
+    display: block;
+    min-width: 2.2em;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.papan button {
+    padding: 0.4rem 0.6rem 0.25rem;
+    border-color: khaki;
+    background: none;
+    box-shadow: none;
+    font-size: 0.95rem;
+}
+
+#suara[aria-pressed="false"] {
+    opacity: 0.6;
+    text-decoration: line-through;
+}
+
+.lapangan {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: minmax(0, 1fr);
+    width: 100%;
+    min-height: 0;
+    max-width: 60rem;
+    max-height: 42rem;
+    margin: auto;
+    padding: 1rem;
+    cursor: url(img/palu.svg) 14 30, pointer;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.lapangan:active {
+    cursor: url(img/palu-turun.svg) 14 50, pointer;
+}
+
+[data-level="sulit"] .lapangan {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 36rem) and (orientation: portrait) {
+    .lapangan,
+    [data-level="sulit"] .lapangan {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.lubang {
+    position: relative;
+    overflow: hidden;
+}
+
+.lubang svg {
+    position: absolute;
+    left: 0;
+    width: 100%;
+}
+
+.gundukan {
+    bottom: 0;
+    height: 36%;
+}
+
+.tikus {
+    bottom: 14%;
+    height: 80%;
+    transform: translateY(110%);
+    transition: transform 0.1s;
+}
+
+.muncul .tikus {
+    transform: none;
+}
+
+.pusing,
+.kena .biasa {
+    display: none;
+}
+
+.kena .pusing {
+    display: inline;
+}
+
+.kena .tikus {
+    animation: terpukul 0.25s forwards;
+}
+
+@keyframes terpukul {
+    from { transform: none; }
+    40% { transform: translateY(12%) scaleY(0.88); }
+    to { transform: translateY(110%); }
+}
+
+.gambar {
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+
+/* Hasil */
+
+dialog {
+    width: min(22rem, calc(100% - 2rem));
+    padding: 1.5rem;
+    border: 4px solid var(--garis);
+    border-radius: 16px;
+    background: khaki;
+    color: inherit;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+dialog::backdrop {
+    background: rgb(0 0 0 / 50%);
+}
+
+dialog h2 {
+    margin: 0.25rem 0 1rem;
+    font-size: 2rem;
+}
+
+dialog p {
+    margin: 0 0 0.75rem;
+}
+
+#skorAkhir {
+    display: block;
+    font-size: 3rem;
+    line-height: 1.1;
+}
+
+dialog form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+dialog button {
+    font-size: 1.1rem;
+}
